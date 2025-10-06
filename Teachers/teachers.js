@@ -1,26 +1,54 @@
-const teachersData = [
-    {
-    tName: "Samanta",
-    tId: 14198883,
-    tDate: "01/05/2021",
-    tCity: "My",
-    tPhone: "0248295839",
-    tMail: "samanta@mail.net",
-    tGrade: "A2",
-    },
-    {
-    tName: "William",
-    tId: 10010609,
-    tDate: "05/01/2010",
-    tCity: "Hanoi",
-    tPhone: "0218219421",
-    tMail: "william@gmail.com",
-    tGrade: "A1",
-    },
-];
+// const teachersData = [
+//     {
+//     tName: "Samanta",
+//     tId: 14198883,
+//     tDate: "01/05/2021",
+//     tCity: "My",
+//     tPhone: "0248295839",
+//     tMail: "samanta@mail.net",
+//     tPassword: 'samanta555',
+//     tRole: 'teacher',
+//     tGrade: "A2",
+//     },
+//     {
+//     tName: "William",
+//     tId: 10010609,
+//     tDate: "05/01/2010",
+//     tCity: "Hanoi",
+//     tPhone: "0218219421",
+//     tMail: "william@gmail.com",
+//     tPassword: 'william00',
+//     tRole: 'teacher',
+//     tGrade: "A1",
+//     },
+//     {
+//     tName: "Peter",
+//     tId: 12434563,
+//     tDate: "07/01/2011",
+//     tCity: "America",
+//     tPhone: "0218213241",
+//     tMail: "peter.pan@gmail.com",
+//     tPassword: 'peterto',
+//     tRole: 'teacher',
+//     tGrade: "A1",
+//     },
+// ];
 
-const logged = true;
-const role = "principal";
+// localStorage.setItem('teacher_data', JSON.stringify(teachersData));
+
+const teachersData = JSON.parse(localStorage.getItem('teacher_data'));
+
+let logged = false;
+let role = '';
+
+let current_account = JSON.parse(localStorage.getItem('current_account'));
+
+if(Object.keys(current_account).length == 0) {
+    window.location.href = '../Validate/login.html';
+} else {
+    logged = true;
+    role = current_account.role;
+}
 
 function display_teachers_list() {
     const teachersList = document.getElementById("lists-list");
@@ -253,6 +281,12 @@ function display_add_status(content, status) {
     setTimeout(() => {
         addStatus.innerHTML = "";
     }, 2000);
+}
+
+function change_account() {
+    current_account = {};
+    localStorage.setItem('current_account', JSON.stringify(current_account));
+    window.location.href = '../Validate/login.html';
 }
 
 display_teachers_list();

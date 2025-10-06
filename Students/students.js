@@ -21,34 +21,22 @@ const studentsData = [
     },
 ];
 
-// {
-//     sName: 'Samanta William',
-//     sId: '14198883',
-//     sDate: 'Feb 30, 2026',
-//     sParent: 'Mana William',
-//     sCity: 'My',
-//     sPhone: '0248295839',
-//     sMail: 'example@mail.net',
-//     sGrade: 'A2'
-// },
-// {
-//     sName: 'Vu dep trai',
-//     sId: '10010609',
-//     sDate: 'Feb 30, 2030',
-//     sParent: 'Me Lien',
-//     sCity: 'Hanoi',
-//     sPhone: '0333726536',
-//     sMail: 'vudeptrai@gmail.com',
-//     sGrade: 'A1'
-// }
+let logged = false;
+let role = '';
 
-const logged = true;
-const role = "principal";
+let current_account = JSON.parse(localStorage.getItem('current_account'));
+
+if(Object.keys(current_account).length == 0) {
+    window.location.href = '../Validate/login.html';
+} else {
+    logged = true;
+    role = current_account.role;
+}
 
 function display_students_list() {
     const studentsList = document.getElementById("lists-list");
     if (logged == true) {
-        if (role == "principal") {
+        if (role == "principal" || role == 'teacher') {
             studentsList.innerHTML = "";
 
             if(studentsData.length != 0) {
@@ -282,6 +270,20 @@ function display_add_status(content, status) {
     setTimeout(() => {
         addStatus.innerHTML = "";
     }, 2000);
+}
+
+function change_account() {
+    current_account = {};
+    localStorage.setItem('current_account', JSON.stringify(current_account));
+    window.location.href = '../Validate/login.html';
+}
+
+function create_account() {
+    if(role != 'principal') {
+        alert('You are not principal!');
+    } else {
+        window.location.href = '../Validate/register.html';
+    }
 }
 
 display_students_list();
