@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .current-nav {
+            background-color: #f4f4f4;
+            color: #1F3C88;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <div><a href="" class="logo" style="color: #3d74ff; font-size: 40px;">A</a><a href="" class="logo-2" style="transition: 0.5s; font-size: 28px;">kademi</a></div>
+            <div class="mid-nav">
+                <a href="../Students/students.html" class="nav-2"><i class="fa-solid fa-graduation-cap"></i> Students</a>
+                <a href="../Teachers/teachers.html" class="current-nav"><i class="fa-solid fa-chalkboard-user"></i> Teacher</a>
+                <a href="" class="nav-2"><i class="fa-solid fa-door-open"></i> Classes</a>
+                <a href="" class="nav-2"><i class="fa-solid fa-calendar"></i> Schedule</a>
+            </div>
+            <div class="left-nav">
+                <a href=""><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+                <a href=""><i class="fa-solid fa-user"></i> Register</a>
+            </div>
+        </div>
+
+        <div class="lists-area">
+            <div class="lists-area-title">
+                <div style="width: 5%; display: flex; justify-content: center;"><input type="checkbox" name="check-all"></div>
+                <h6 style="width: 17%;">Name</h6>
+                <h6 style="width: 15%;">ID</h6>
+                <h6 style="width: 15%;">Date</h6>
+                <h6 style="width: 17%;">City</h6>
+                <h6 style="width: 15%;">Contact</h6>
+                <h6 style="width: 10%;">Grade</h6>
+                <h6 style="width: 8%;">Action</h6>
+            </div>
+            <div id="lists-list">
+
+            </div>
+        </div>
+        <button id="add-lists-menu" onclick=openAddMenu()><i class="fa-solid fa-plus"></i></button>
+        <div id="popup">
+            <h5 style="font-size: 20px;">Add Teacher</h5>
+            <input type="text" name="name" id="addName" placeholder="Name">
+            <input type="text" name="city" id="addCity" placeholder="City">
+            <input type="text" name="email" id="addEmail" placeholder="Email">
+            <input type="number" name="phone" id="addPhone" placeholder="Phone">
+            <label for="selectGrade">Grade:</label>
+            <select name="selectGrade" id="addGrade">
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+                <option value="A3">A3</option>
+                <option value="A4">A4</option>
+                <option value="A5">A5</option>
+            </select>
+            <br>
+            <p id="add-status"></p>
+            <button id="add-lists-button" onclick="add_teacher()"><i class="fa-solid fa-plus"></i> Add</button>
+        </div>
+        <div id="lists-action-menu-bg">
+            <div id="lists-action-menu">
+                <button id="remove-lists"><i class="fa-solid fa-trash"></i> Remove</button>
+                <button id="information-lists"><i class="fa-solid fa-circle-info"></i> Information</button>
+                <button id="cancel-lists"><i class="fa-solid fa-xmark"></i> Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./teachers.js"></script>
+
+</body>
+</html>
