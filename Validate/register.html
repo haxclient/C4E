@@ -10,15 +10,18 @@
 </head>
 <body>
 
-    <div class="login-container">
-        <h1 class="login-title">Login</h1>
-        <div class="login-inputs">
-            <input type="text" name="email" id="l-email" placeholder="Email">
-            <input type="password" name="password" id="l-password" placeholder="Password">
+    <div class="register-container">
+        <h1 class="register-title">Register</h1>
+        <div class="register-inputs">
+            <input type="text" name="name" id="r-name" placeholder="Your Name">
+            <input type="text" name="email" id="r-email" placeholder="Email">
+            <input type="text" name="city" id="r-city" placeholder="City">
+            <input type="number" name="phone" id="r-phone">
+            <input type="password" name="password" id="r-password" placeholder="Password">
         </div>
-        <div class="login-buttons">
-            <button onclick="login()">Login</button>
-            <p id="login-status"></p>
+        <div class="register-buttons">
+            <button onclick="register()">register</button>
+            <p id="register-status"></p>
             <div>
                 <a href="">Forgot password?</a>
                 <a href="">Don't have an account? Register</a>

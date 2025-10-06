@@ -20,24 +20,28 @@ let current_account = JSON.parse(localStorage.getItem('current_account'));
 // ];
 
 let principal = {
-    tName: "Smith",
-    tId: 9018242,
-    tDate: "05/01/2000",
-    tCity: "Hanoi",
-    tPhone: "0218219421",
-    tMail: "smith.ngu@gmail.com",
-    tPassword: 'smith123',
-    tRole: 'principal',
+    name: "Smith",
+    id: 9018242,
+    date: "05/01/2000",
+    city: "Hanoi",
+    phone: "0218219421",
+    mail: "smith.ngu@gmail.com",
+    password: 'smith123',
+    role: 'principal',
 }
 
 let accounts = JSON.parse(localStorage.getItem('teacher_data'));
 accounts.push(principal);
 
+console.log(accounts);
 
-// Login 2
+
+// Login
 
 if(Object.keys(current_account).length != 0) {
     window.location.href = '../Students/students.html';
+} else {
+    console.log('askfsa');   
 }
 
 const loginStatus = document.getElementById('login-status');
@@ -48,7 +52,7 @@ function login() {
     let acc = {};
     if(email.length != 0 && password.length != 0) {
         for(let i = 0; i < accounts.length; i++) {
-            if(email == accounts[i].tMail) {
+            if(email == accounts[i].mail) {
                 acc = {...accounts[i]};
             }
         }
@@ -57,11 +61,11 @@ function login() {
         if(Object.keys(acc).length == 0) {
             show_status('Your account not in our system!', false);
         } else {
-            if(password == acc.tPassword) {
+            if(password == acc.password) {
                 show_status('Login successfully! Directing to main page...', true);
                 current_account = {
-                    email: acc.tMail,
-                    role: acc.tRole
+                    email: acc.mail,
+                    role: acc.role
                 };
                 localStorage.setItem('current_account', JSON.stringify(current_account));
             } else {

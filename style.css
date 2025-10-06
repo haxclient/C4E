@@ -288,7 +288,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: start;
-    padding: 20px 20px;
+    padding: 15px 20px;
 }
 
 .appear-menu {
@@ -337,8 +337,10 @@ input::-webkit-inner-spin-button {
 }
 
 #addGrade {
+    outline: none;
     border: none;
     border-bottom: 2px solid #04009A;
+    margin-top: 5px;
 }
 
 #add-status {
@@ -362,4 +364,3 @@ input::-webkit-inner-spin-button {
     background-color: #04009A;
     color: #fff;
 }
-

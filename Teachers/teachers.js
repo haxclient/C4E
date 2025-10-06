@@ -1,42 +1,42 @@
 // const teachersData = [
 //     {
-//     tName: "Samanta",
-//     tId: 14198883,
-//     tDate: "01/05/2021",
-//     tCity: "My",
-//     tPhone: "0248295839",
-//     tMail: "samanta@mail.net",
-//     tPassword: 'samanta555',
-//     tRole: 'teacher',
-//     tGrade: "A2",
+//         name: "Samanta",
+//         id: 14198883,
+//         date: "01/05/2021",
+//         city: "My",
+//         phone: "0248295839",
+//         mail: "samanta@mail.net",
+//         password: 'samanta555',
+//         role: 'teacher',
+//         grade: "A2",
 //     },
 //     {
-//     tName: "William",
-//     tId: 10010609,
-//     tDate: "05/01/2010",
-//     tCity: "Hanoi",
-//     tPhone: "0218219421",
-//     tMail: "william@gmail.com",
-//     tPassword: 'william00',
-//     tRole: 'teacher',
-//     tGrade: "A1",
+//         name: "William",
+//         id: 10010609,
+//         date: "05/01/2010",
+//         city: "Hanoi",
+//         phone: "0218219421",
+//         mail: "william@gmail.com",
+//         password: 'william00',
+//         role: 'teacher',
+//         grade: "A1",
 //     },
 //     {
-//     tName: "Peter",
-//     tId: 12434563,
-//     tDate: "07/01/2011",
-//     tCity: "America",
-//     tPhone: "0218213241",
-//     tMail: "peter.pan@gmail.com",
-//     tPassword: 'peterto',
-//     tRole: 'teacher',
-//     tGrade: "A1",
+//         name: "Peter",
+//         id: 12434563,
+//         date: "07/01/2011",
+//         city: "America",
+//         phone: "0218213241",
+//         mail: "peter.pan@gmail.com",
+//         password: 'peterto',
+//         role: 'teacher',
+//         grade: "A1",
 //     },
 // ];
 
 // localStorage.setItem('teacher_data', JSON.stringify(teachersData));
 
-const teachersData = JSON.parse(localStorage.getItem('teacher_data'));
+let teachersData = JSON.parse(localStorage.getItem('teacher_data'));
 
 let logged = false;
 let role = '';
@@ -59,28 +59,28 @@ function display_teachers_list() {
             if(teachersData.length != 0) {
                 for (let i = 0; i < teachersData.length; i++) {
                     let gradeColor = "";
-                    if (teachersData[i].tGrade == "A1") {
+                    if (teachersData[i].grade == "A1") {
                         gradeColor = "#00ffc3ff";
-                    } else if (teachersData[i].tGrade == "A2") {
+                    } else if (teachersData[i].grade == "A2") {
                         gradeColor = "#d270ff";
-                    } else if (teachersData[i].tGrade == "A3") {
+                    } else if (teachersData[i].grade == "A3") {
                         gradeColor = "#ff7070ff";
-                    } else if (teachersData[i].tGrade == "A4") {
+                    } else if (teachersData[i].grade == "A4") {
                         gradeColor = "#f1ff70ff";
-                    } else if (teachersData[i].tGrade == "A5") {
+                    } else if (teachersData[i].grade == "A5") {
                         gradeColor = "#7070ffff";
                     }
                     
                     teachersList.innerHTML += `
                         <div class="lists-items">
                             <div style="width: 5%; display: flex; justify-content: center;"><input type="checkbox" name="check"></div>
-                            <div style="width: 17%; font-weight: bold; color: #5a5897ff;"><div class="avt"></div>${teachersData[i].tName}</div>
-                            <div style="width: 15%;" class="lists-id" id="id-${teachersData[i].tId}" onClick="copyTeacherInformation('${teachersData[i].tId}', 'id', ${teachersData[i].tId})">#${teachersData[i].tId}</div>
-                            <div style="width: 14%; color: #A098AE; font-size: 13px;">${teachersData[i].tDate}</div>
-                            <div style="width: 16%; font-size: 15px;">${teachersData[i].tCity}</div>
-                            <div style="width: 15%;" class="lists-contact"><button onClick="copyTeacherInformation('${teachersData[i].tPhone}', 'phone', '${teachersData[i].tId}')" id="phone-${teachersData[i].tId}"><i class="fa-solid fa-phone"></i></button><button onClick="copyTeacherInformation('${teachersData[i].tMail}', 'mail', '${teachersData[i].tId}')" id="mail-${teachersData[i].tId}"><i class="fa-solid fa-envelope"></i></button></div>
-                            <div style="width: 10%;"><p class="lists-grade" style="background-color: ${gradeColor}; user-select: none;">${teachersData[i].tGrade}</p></div>
-                            <div style="width: 6%; display: flex; justify-content: center; align-items: end;" class="lists-action"><button onClick="teachers_action(${teachersData[i].tId})"><i class="fa-solid fa-bars"></i></button></div>
+                            <div style="width: 17%; font-weight: bold; color: #5a5897ff;"><div class="avt"></div>${teachersData[i].name}</div>
+                            <div style="width: 15%;" class="lists-id" id="id-${teachersData[i].id}" onClick="copyTeacherInformation('${teachersData[i].id}', 'id', ${teachersData[i].id})">#${teachersData[i].id}</div>
+                            <div style="width: 14%; color: #A098AE; font-size: 13px;">${teachersData[i].date}</div>
+                            <div style="width: 16%; font-size: 15px;">${teachersData[i].city}</div>
+                            <div style="width: 15%;" class="lists-contact"><button onClick="copyTeacherInformation('${teachersData[i].phone}', 'phone', '${teachersData[i].id}')" id="phone-${teachersData[i].id}"><i class="fa-solid fa-phone"></i></button><button onClick="copyTeacherInformation('${teachersData[i].mail}', 'mail', '${teachersData[i].id}')" id="mail-${teachersData[i].id}"><i class="fa-solid fa-envelope"></i></button></div>
+                            <div style="width: 10%;"><p class="lists-grade" style="background-color: ${gradeColor}; user-select: none;">${teachersData[i].grade}</p></div>
+                            <div style="width: 6%; display: flex; justify-content: center; align-items: end;" class="lists-action"><button onClick="teachers_action(${teachersData[i].id})"><i class="fa-solid fa-bars"></i></button></div>
                         </div>
                     `;
                 }
@@ -117,7 +117,10 @@ let addMenuOpened = false;
 let addSuccess = false;
 
 function openAddMenu() {
-    console.log("asdlkajsd");
+    if(role != 'principal') {
+        alert('You are not principal');
+        return;
+    }
 
     if (addMenuOpened == false) {
         addMenuOpened = true;
@@ -194,7 +197,7 @@ function close_teachers_action() {
 
 function removeTeacherById(id) {
     for (let i = 0; i < teachersData.length; i++) {
-        if (teachersData[i].sId == id) {
+        if (teachersData[i].id == id) {
             teachersData.splice(i, 1);
             close_teachers_action();
             display_teachers_list();
@@ -204,11 +207,11 @@ function removeTeacherById(id) {
     }
 }
 
-function checkFromData(name, grade) {
+function check_from_data(name, grade) {
     for (let i = 0; i < teachersData.length; i++) {
         if (
-            String(name) == String(teachersData[i].tName) &&
-            String(grade) == String(teachersData[i].tGrade)
+            String(name) == String(teachersData[i].name) &&
+            String(grade) == String(teachersData[i].grade)
         ) {
             return false;
         }
@@ -225,10 +228,16 @@ const now = new Date();
 
 function add_teacher() {
     if (!addMenuOpened || !canAdd) return;
+    if(role != 'principal') {
+        alert('You are not principal!');
+        return;
+    }
     const aName = document.getElementById("addName").value.trim();
     const aCity = document.getElementById("addCity").value.trim();
     const aEmail = document.getElementById("addEmail").value.trim();
     const aPhone = document.getElementById("addPhone").value.trim();
+    const aPassword = document.getElementById("addPassword").value.trim();
+    const aRole = document.getElementById("addRole").value;
     const aGrade = document.getElementById("addGrade").value;
 
     const now = new Date();
@@ -245,24 +254,27 @@ function add_teacher() {
         aName == "" ||
         aCity == "" ||
         aEmail == "" ||
-        aPhone == ""
+        aPhone == "" ||
+        aPassword == ""
     ) {
         display_add_status("Please fill all input!", false);
         return;
     }
 
-    if (checkFromData(aName, aGrade) == false) {
+    if (check_from_data(aName, aGrade) == false) {
         display_add_status("This teacher is already in this class!", false);
         return;
     }
     teachersData.push({
-        tName: aName,
-        tId: 230583254,
-        tDate: aDate,
-        tCity: aCity,
-        tPhone: String(aPhone),
-        tMail: aEmail,
-        tGrade: aGrade,
+        name: aName,
+        id: 230583254,
+        date: aDate,
+        city: aCity,
+        phone: String(aPhone),
+        mail: aEmail,
+        password: aPassword,
+        role: aRole,
+        grade: aGrade,
     });
     canAdd = false;
     display_teachers_list();

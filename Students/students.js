@@ -1,23 +1,27 @@
 const studentsData = [
     {
-        sName: "Samanta William",
-        sId: 14198883,
-        sDate: "30/10/2026",
-        sParent: "Mana William",
-        sCity: "My",
-        sPhone: "0248295839",
-        sMail: "example@mail.net",
-        sGrade: "A2",
+        name: "Samanta William",
+        id: 14198883,
+        date: "30/10/2026",
+        parent: "Mana William",
+        city: "My",
+        phone: "0248295839",
+        mail: "example@mail.net",
+        password: 'samanta2',
+        role: 'student',
+        grade: "A2",
     },
     {
-        sName: "Vu dep trai",
-        sId: 10010609,
-        sDate: "30/02/2030",
-        sParent: "Me Lien",
-        sCity: "Hanoi",
-        sPhone: "0333726536",
-        sMail: "vudeptrai@gmail.com",
-        sGrade: "A1",
+        name: "Vu dep trai",
+        id: 10010609,
+        date: "30/02/2030",
+        parent: "Me Lien",
+        city: "Hanoi",
+        phone: "0333726536",
+        mail: "vudeptrai@gmail.com",
+        password: 'vu09',
+        role: 'student',
+        grade: "A1",
     },
 ];
 
@@ -42,29 +46,29 @@ function display_students_list() {
             if(studentsData.length != 0) {
                 for (let i = 0; i < studentsData.length; i++) {
                     let gradeColor = "";
-                    if (studentsData[i].sGrade == "A1") {
+                    if (studentsData[i].grade == "A1") {
                         gradeColor = "#00ffc3ff";
-                    } else if (studentsData[i].sGrade == "A2") {
+                    } else if (studentsData[i].grade == "A2") {
                         gradeColor = "#d270ff";
-                    } else if (studentsData[i].sGrade == "A3") {
+                    } else if (studentsData[i].grade == "A3") {
                         gradeColor = "#ff7070ff";
-                    } else if (studentsData[i].sGrade == "A4") {
+                    } else if (studentsData[i].grade == "A4") {
                         gradeColor = "#f1ff70ff";
-                    } else if (studentsData[i].sGrade == "A5") {
+                    } else if (studentsData[i].grade == "A5") {
                         gradeColor = "#7070ffff";
                     }
                     
                     studentsList.innerHTML += `
                         <div class="lists-items">
                             <div style="width: 5%; display: flex; justify-content: center;"><input type="checkbox" name="check"></div>
-                            <div style="width: 15%; font-weight: bold; color: #5a5897ff;"><div class="avt"></div>${studentsData[i].sName}</div>
-                            <div style="width: 13%;" class="lists-id" id="id-${studentsData[i].sId}" onClick="copyStudentInformation('${studentsData[i].sId}', 'id', ${studentsData[i].sId})">#${studentsData[i].sId}</div>
-                            <div style="width: 12%; color: #A098AE; font-size: 13px;">${studentsData[i].sDate}</div>
-                            <div style="width: 15%; font-size: 15px;">${studentsData[i].sParent}</div>
-                            <div style="width: 13%; font-size: 15px;">${studentsData[i].sCity}</div>
-                            <div style="width: 13%;" class="lists-contact"><button onClick="copyStudentInformation('${studentsData[i].sPhone}', 'phone', '${studentsData[i].sId}')" id="phone-${studentsData[i].sId}"><i class="fa-solid fa-phone"></i></button><button onClick="copyStudentInformation('${studentsData[i].sMail}', 'mail', '${studentsData[i].sId}')" id="mail-${studentsData[i].sId}"><i class="fa-solid fa-envelope"></i></button></div>
-                            <div style="width: 8%;"><p class="lists-grade" style="background-color: ${gradeColor}; user-select: none;">${studentsData[i].sGrade}</p></div>
-                            <div style="width: 6%; display: flex; justify-content: center; align-items: end;" class="lists-action"><button onClick="students_action(${studentsData[i].sId})"><i class="fa-solid fa-bars"></i></button></div>
+                            <div style="width: 15%; font-weight: bold; color: #5a5897ff;"><div class="avt"></div>${studentsData[i].name}</div>
+                            <div style="width: 13%;" class="lists-id" id="id-${studentsData[i].id}" onClick="copyStudentInformation('${studentsData[i].id}', 'id', ${studentsData[i].id})">#${studentsData[i].id}</div>
+                            <div style="width: 12%; color: #A098AE; font-size: 13px;">${studentsData[i].date}</div>
+                            <div style="width: 15%; font-size: 15px;">${studentsData[i].parent}</div>
+                            <div style="width: 13%; font-size: 15px;">${studentsData[i].city}</div>
+                            <div style="width: 13%;" class="lists-contact"><button onClick="copyStudentInformation('${studentsData[i].phone}', 'phone', '${studentsData[i].id}')" id="phone-${studentsData[i].id}"><i class="fa-solid fa-phone"></i></button><button onClick="copyStudentInformation('${studentsData[i].mail}', 'mail', '${studentsData[i].id}')" id="mail-${studentsData[i].id}"><i class="fa-solid fa-envelope"></i></button></div>
+                            <div style="width: 8%;"><p class="lists-grade" style="background-color: ${gradeColor}; user-select: none;">${studentsData[i].grade}</p></div>
+                            <div style="width: 6%; display: flex; justify-content: center; align-items: end;" class="lists-action"><button onClick="students_action(${studentsData[i].id})"><i class="fa-solid fa-bars"></i></button></div>
                         </div>
                     `;
                 }
@@ -101,7 +105,10 @@ let addMenuOpened = false;
 let addSuccess = false;
 
 function openAddMenu() {
-    console.log("asdlkajsd");
+    if(role != 'principal') {
+        alert('You are not principal');
+        return;
+    }
 
     if (addMenuOpened == false) {
         addMenuOpened = true;
@@ -178,7 +185,7 @@ function close_students_action() {
 
 function removeStudentById(id) {
     for (let i = 0; i < studentsData.length; i++) {
-    if (studentsData[i].sId == id) {
+    if (studentsData[i].id == id) {
         studentsData.splice(i, 1);
         close_students_action();
         display_students_list();
@@ -191,9 +198,9 @@ function removeStudentById(id) {
 function checkFromData(name, phone, grade) {
     for (let i = 0; i < studentsData.length; i++) {
         if (
-            String(name) == String(studentsData[i].sName) &&
-            String(phone) == String(studentsData[i].sPhone) &&
-            String(grade) == String(studentsData[i].sGrade)
+            String(name) == String(studentsData[i].name) &&
+            String(phone) == String(studentsData[i].phone) &&
+            String(grade) == String(studentsData[i].grade)
         ) {
             return false;
         }
@@ -244,14 +251,14 @@ function add_student() {
         return;
     }
     studentsData.push({
-        sName: aName,
-        sId: 230583254,
-        sDate: aDate,
-        sParent: aParent,
-        sCity: aCity,
-        sPhone: String(aPhone),
-        sMail: aEmail,
-        sGrade: aGrade,
+        name: aName,
+        id: 230583254,
+        date: aDate,
+        parent: aParent,
+        city: aCity,
+        phone: String(aPhone),
+        mail: aEmail,
+        grade: aGrade,
     });
     canAdd = false;
     display_students_list();
