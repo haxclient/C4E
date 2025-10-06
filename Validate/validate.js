@@ -33,7 +33,8 @@ let principal = {
 let accounts = JSON.parse(localStorage.getItem('teacher_data'));
 accounts.push(principal);
 
-// Login
+
+// Login 2
 
 if(Object.keys(current_account).length != 0) {
     window.location.href = '../Students/students.html';
