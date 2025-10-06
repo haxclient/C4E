@@ -207,14 +207,12 @@ function removeTeacherById(id) {
     }
 }
 
-function check_from_data(name, grade) {
+function check_from_data(name, grade, mail) {
     for (let i = 0; i < teachersData.length; i++) {
         if (
             String(name) == String(teachersData[i].name) &&
             String(grade) == String(teachersData[i].grade)
-        ) {
-            return false;
-        }
+        ) return false;
     }
     return true;
 }
@@ -237,7 +235,6 @@ function add_teacher() {
     const aEmail = document.getElementById("addEmail").value.trim();
     const aPhone = document.getElementById("addPhone").value.trim();
     const aPassword = document.getElementById("addPassword").value.trim();
-    const aRole = document.getElementById("addRole").value;
     const aGrade = document.getElementById("addGrade").value;
 
     const now = new Date();
@@ -273,9 +270,10 @@ function add_teacher() {
         phone: String(aPhone),
         mail: aEmail,
         password: aPassword,
-        role: aRole,
+        role: 'teacher',
         grade: aGrade,
     });
+    localStorage.setItem('teacher_data', JSON.stringify(teachersData));
     canAdd = false;
     display_teachers_list();
     console.log(teachersData);
